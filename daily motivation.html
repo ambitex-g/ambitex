@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Motivation - Ambitex</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #0A1931; /* Dark Blue */
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #000000; /* Black */
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #D4AF37; /* Gold */
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D4AF37; /* Gold */
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            margin-top: 80px;
+            padding: 4rem 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Categories Selection */
+        .categories-selection {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #D4AF37;
+            margin-bottom: 3rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-option {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .category-option.selected {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000000;
+        }
+
+        .category-option.selected .category-icon,
+        .category-option.selected .category-name {
+            color: #000000;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .category-name {
+            font-size: 1.3rem;
+            color: #D4AF37;
+            font-weight: 600;
+        }
+
+        .category-option.selected .category-name {
+            color: #000000;
+        }
+
+        /* Unlock Section */
+        .unlock-section {
+            text-align: center;
+            margin: 3rem 0;
+            display: none;
+        }
+
+        .unlock-section.active {
+            display: block;
+        }
+
+        .selected-category {
+            font-size: 1.5rem;
+            color: #D4AF37;
+            margin-bottom: 2rem;
+        }
+
+        .unlock-btn {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000000;
+            border: none;
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .unlock-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Quote Display */
+        .quote-display {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #D4AF37;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            display: none;
+            animation: fadeIn 0.8s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .quote-display.show {
+            display: block;
+        }
+
+        .daily-quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            line-height: 1.8;
+        }
+
+        .quote-author {
+            font-size: 1.3rem;
+            color: #D4AF37;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .quote-date {
+            color: #cccccc;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .vote-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .vote-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #D4AF37;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .vote-btn.active {
+            background: #D4AF37;
+            color: #000000;
+        }
+
+        .vote-count {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .save-btn {
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .new-category-btn {
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .new-category-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Message Box */
+        .message-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            padding: 3rem 0 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .link-group h3 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .link-group a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .link-group a:hover {
+            color: #D4AF37;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: darkblue;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .social-icon {
+            font-size: 1.2rem;
+        }
+
+        .footer-copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .vote-buttons {
+                justify-content: center;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-option {
+                padding: 2rem;
+            }
+
+            .unlock-btn {
+                padding: 1.2rem 2.5rem;
+                font-size: 1.1rem;
+            }
+
+            .daily-quote {
+                font-size: 1.4rem;
+            }
+
+            .vote-btn, .save-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .social-link {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AMBITEX</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about us.html">About Us</a></li>
+                <li><a href="motivation.html">Motivation</a></li>
+                <li><a href="daily motivation.html" class="active">Daily Motivation</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="contact us.html">Get in Touch</a></li>
+                <li><a href="me.html">Creator</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                  <li><a href="donate.html">DONATE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1 class="page-title">Daily Motivation</h1>
+                <p class="page-subtitle">Choose your focus area and unlock today's specially curated inspiration to fuel your journey</p>
+            </section>
+
+            <!-- Categories Selection -->
+            <section class="categories-selection">
+                <h2 class="section-title">Choose Your Focus Area</h2>
+                <div class="categories-grid">
+                    <div class="category-option" data-category="success">
+                        <div class="category-icon">🏆</div>
+                        <div class="category-name">Success & Achievement</div>
+                    </div>
+                    <div class="category-option" data-category="perseverance">
+                        <div class="category-icon">💪</div>
+                        <div class="category-name">Perseverance & Resilience</div>
+                    </div>
+                    <div class="category-option" data-category="mindset">
+                        <div class="category-icon">🌟</div>
+                        <div class="category-name">Positive Mindset</div>
+                    </div>
+                    <div class="category-option" data-category="goals">
+                        <div class="category-icon">🎯</div>
+                        <div class="category-name">Goal Setting</div>
+                    </div>
+                    <div class="category-option" data-category="growth">
+                        <div class="category-icon">🌱</div>
+                        <div class="category-name">Personal Growth</div>
+                    </div>
+                    <div class="category-option" data-category="leadership">
+                        <div class="category-icon">👑</div>
+                        <div class="category-name">Leadership</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Unlock Section -->
+            <section class="unlock-section" id="unlockSection">
+                <h2 class="selected-category" id="selectedCategory">Success & Achievement</h2>
+                <button class="unlock-btn" id="unlockBtn">
+                    🔓 UNLOCK TODAY'S QUOTE
+                </button>
+            </section>
+
+            <!-- Quote Display -->
+            <section class="quote-display" id="quoteDisplay">
+                <div class="quote-date" id="quoteDate"></div>
+                <p class="daily-quote" id="dailyQuote"></p>
+                <p class="quote-author" id="quoteAuthor"></p>
+                
+                <div class="action-buttons">
+                    <div class="vote-buttons">
+                        <button class="vote-btn like-btn" id="likeBtn">
+                            👍 <span class="vote-count" id="likeCount">0</span>
+                        </button>
+                        <button class="vote-btn dislike-btn" id="dislikeBtn">
+                            👎 <span class="vote-count" id="dislikeCount">0</span>
+                        </button>
+                    </div>
+                    <button class="save-btn" id="saveBtn">💾 Save</button>
+                </div>
+                <div class="message-box" id="saveMessage"></div>
+                
+                <button class="new-category-btn" id="newCategoryBtn">
+                    Choose Different Category
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">AMBITEX</div>
+                <p class="footer-tagline">Your journey to greatness starts here</p>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Navigation</h3>
+                        <a href="index.html">Home</a>
+                        <a href="about us.html">About Us</a>
+                        <a href="motivation.html">Motivation</a>
+                        <a href="daily motivation.html">Daily Motivation</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Explore</h3>
+                        <a href="shop.html">Shop</a>
+                        <a href="me.html">Creator</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="contact us.html">Get in Touch</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Support</h3>
+                        <a href="contact us.html">Contact Us</a>
+                        <a href="about us.html">About Ambitex</a>
+                        <a href="blog.html">Latest Updates</a>
+                        <a href="shop.html">Product Support</a>
+                         <a href="donate.html">DONATE</a>
+                    </div>
+                </div>
+
+   <div class="social-links">
+     <a href="https://pin.it/50MYEHsW6" class="social-link" target="_blank">
+        <i class="fab fa-pinterest"></i>
+        Pinterest
+    </a>
+    <a href="https://youtube.com/@ambitex_motivation?si=XWl7-xCjdsOm56W7" class="social-link" target="_blank">
+        <i class="fab fa-youtube"></i>
+        YouTube
+    </a>
+    
+    <a href="https://www.tumblr.com/communities/ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tumblr"></i>
+        Tumblr
+    </a>
+    <a href="https://instagram.com/ambitex_i" class="social-link" target="_blank">
+        <i class="fab fa-instagram"></i>
+        Instagram
+    </a>
+    <a href="https://x.com/Ambitex_x" class="social-link" target="_blank">
+        <i class="fab fa-x"></i>
+        X
+    </a>
+    <a href="https://discord.gg/ebrdUGMqD" class="social-link" target="_blank">
+        <i class="fab fa-discord"></i>
+        Discord
+    </a>
+    <a href="https://tiktok.com/@ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tiktok"></i>
+        Tiktok
+    </a>
+</div>
+
+               <p class="footer-copyright">&copy; 2025 Ambitex. All rights reserved. <br>Made with  🌟 by KAL-EL | <br>Your journey to greatness continues here</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Daily quotes for each category (You can update these daily)
+        const dailyQuotes = {
+            success: {
+                text: "Success is not the key to happiness. Happiness is the key to success. If you love what you are doing, you will be successful.",
+                author: "Albert Schweitzer"
+            },
+            perseverance: {
+                text: "The oak fought the wind and was broken, the willow bent when it must and survived.",
+                author: "Robert Jordan" },
+            mindset: {
+                text: "Your mind is a powerful thing. When you fill it with positive thoughts, your life will start to change.",
+                author: "Anonymous"
+            },
+            goals: {
+                text: "A goal properly set is halfway reached.",
+                author: "Zig Ziglar"
+            },
+            growth: {
+                text: "The only person you are destined to become is the person you decide to be.",
+                author: "Ralph Waldo Emerson"
+            },
+            leadership: {
+                text: "Leadership is not about being in charge. It is about taking care of those in your charge.",
+                author: "Simon Sinek"
+            }
+        };
+
+        // DOM Elements
+        const categoryOptions = document.querySelectorAll('.category-option');
+        const unlockSection = document.getElementById('unlockSection');
+        const selectedCategory = document.getElementById('selectedCategory');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const quoteDisplay = document.getElementById('quoteDisplay');
+        const quoteDate = document.getElementById('quoteDate');
+        const dailyQuote = document.getElementById('dailyQuote');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const likeBtn = document.getElementById('likeBtn');
+        const dislikeBtn = document.getElementById('dislikeBtn');
+        const likeCount = document.getElementById('likeCount');
+        const dislikeCount = document.getElementById('dislikeCount');
+        const saveBtn = document.getElementById('saveBtn');
+        const saveMessage = document.getElementById('saveMessage');
+        const newCategoryBtn = document.getElementById('newCategoryBtn');
+
+        // Current selected category
+        let currentCategory = null;
+        let currentQuoteData = null;
+
+        // Vote data storage
+        let voteData = {
+            likes: 0,
+            dislikes: 0,
+            userVote: null
+        };
+
+        // Initialize the page
+        function initPage() {
+            loadVoteData();
+            setupEventListeners();
+        }
+
+        // Load vote data from localStorage
+        function loadVoteData() {
+            const savedData = localStorage.getItem('ambitexDailyVotes');
+            if (savedData) {
+                voteData = JSON.parse(savedData);
+            }
+            updateVoteDisplay();
+        }
+
+        // Save vote data to localStorage
+        function saveVoteData() {
+            localStorage.setItem('ambitexDailyVotes', JSON.stringify(voteData));
+        }
+
+        // Update vote display
+        function updateVoteDisplay() {
+            likeCount.textContent = voteData.likes;
+            dislikeCount.textContent = voteData.dislikes;
+            
+            likeBtn.classList.toggle('active', voteData.userVote === 'like');
+            dislikeBtn.classList.toggle('active', voteData.userVote === 'dislike');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Category selection
+            categoryOptions.forEach(option => {
+                option.addEventListener('click', handleCategorySelection);
+            });
+
+            // Unlock button
+            unlockBtn.addEventListener('click', unlockDailyQuote);
+
+            // Like button
+            likeBtn.addEventListener('click', handleLike);
+
+            // Dislike button
+            dislikeBtn.addEventListener('click', handleDislike);
+
+            // Save button
+            saveBtn.addEventListener('click', handleSave);
+
+            // New category button
+            newCategoryBtn.addEventListener('click', resetToCategorySelection);
+        }
+
+        // Handle category selection
+        function handleCategorySelection(e) {
+            // Remove selected class from all options
+            categoryOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // Add selected class to clicked option
+            const selectedOption = e.currentTarget;
+            selectedOption.classList.add('selected');
+
+            // Set current category
+            currentCategory = selectedOption.dataset.category;
+            const categoryName = selectedOption.querySelector('.category-name').textContent;
+            
+            // Update selected category display
+            selectedCategory.textContent = categoryName;
+
+            // Show unlock section
+            unlockSection.classList.add('active');
+
+            // Scroll to unlock section
+            unlockSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Unlock daily quote
+        function unlockDailyQuote() {
+            if (!currentCategory) return;
+
+            // Get today's quote for selected category
+            currentQuoteData = dailyQuotes[currentCategory];
+            
+            // Display quote
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            
+            quoteDate.textContent = today.toLocaleDateString('en-US', options);
+            dailyQuote.textContent = `"${currentQuoteData.text}"`;
+            quoteAuthor.textContent = `- ${currentQuoteData.author}`;
+
+            // Reset vote data for new quote
+            voteData = { likes: 0, dislikes: 0, userVote: null };
+            updateVoteDisplay();
+
+            // Show quote display
+            quoteDisplay.classList.add('show');
+
+            // Scroll to quote
+            quoteDisplay.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle like
+        function handleLike() {
+            if (voteData.userVote === 'like') {
+                // Remove like
+                voteData.likes--;
+                voteData.userVote = null;
+            } else {
+                // Add like, remove dislike if exists
+                if (voteData.userVote === 'dislike') {
+                    voteData.dislikes--;
+                }
+                voteData.likes++;
+                voteData.userVote = 'like';
+            }
+            
+            saveVoteData();
+            updateVoteDisplay();
+        }
+
+        // Handle dislike
+        function handleDislike() {
+            if (voteData.userVote === 'dislike') {
+                // Remove dislike
+                voteData.dislikes--;
+                voteData.userVote = null;
+            } else {
+                // Add dislike, remove like if exists
+                if (voteData.userVote === 'like') {
+                    voteData.likes--;
+                }
+                voteData.dislikes++;
+                voteData.userVote = 'dislike';
+            }
+            
+            saveVoteData();
+            updateVoteDisplay();
+        }
+
+        // Handle save
+        function handleSave() {
+            saveMessage.textContent = "Feature coming soon, can't save motivation at the moment";
+            saveMessage.style.display = 'block';
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                saveMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // Reset to category selection
+        function resetToCategorySelection() {
+            // Hide quote display
+            quoteDisplay.classList.remove('show');
+            
+            // Hide unlock section
+            unlockSection.classList.remove('active');
+            
+            // Clear selection
+            categoryOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            currentCategory = null;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize the page when loaded
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
+     

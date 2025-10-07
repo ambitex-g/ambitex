@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Positive Mindset Motivations - Ambitex</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #0A1931; /* Dark Blue */
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #000000; /* Black */
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #D4AF37; /* Gold */
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D4AF37; /* Gold */
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            margin-top: 80px;
+            padding: 4rem 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Motivations Grid */
+        .motivations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .motivation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .motivation-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .motivation-author {
+            color: #D4AF37;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .vote-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .vote-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #D4AF37;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .vote-btn.active {
+            background: #D4AF37;
+            color: #000000;
+        }
+
+        .vote-count {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .save-btn {
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Message Box */
+        .message-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Back Button */
+        .back-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            padding: 3rem 0 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .link-group h3 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .link-group a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .link-group a:hover {
+            color: #D4AF37;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: darkblue;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .social-icon {
+            font-size: 1.2rem;
+        }
+
+        .footer-copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        /* Pop-up Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, #0A1931, #000000);
+            border: 3px solid #D4AF37;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            animation: popupSlideIn 0.5s ease;
+        }
+
+        @keyframes popupSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #D4AF37;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            transform: scale(1.2);
+            color: #FFD700;
+        }
+
+        .popup-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .popup-message {
+            color: #cccccc;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .popup-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .popup-btn-primary {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000000;
+        }
+
+        .popup-btn-secondary {
+            background: transparent;
+            color: #D4AF37;
+            border: 2px solid #D4AF37;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .motivations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .vote-buttons {
+                justify-content: center;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .motivation-card {
+                padding: 2rem;
+            }
+
+            .vote-btn, .save-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .social-link {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AMBITEX</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about us.html">About Us</a></li>
+                <li><a href="motivation.html" class="active">Motivation</a></li>
+                <li><a href="daily motivation.html">Daily Motivation</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="contact us.html">Get in Touch</a></li>
+                <li><a href="me.html">Creator</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="donate.html">DONATE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div class="category-icon">🌟</div>
+                <h1 class="page-title">Positive Mindset</h1>
+                <p class="page-subtitle">25 powerful motivations to cultivate positivity and transform your thinking for a brighter, more fulfilling life</p>
+            </section>
+
+            <!-- Motivations Grid -->
+            <section class="motivations-grid">
+                <!-- Motivation 1 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Your mind is a powerful thing. When you fill it with positive thoughts, your life will start to change."</p>
+                    <p class="motivation-author">- Unknown</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive1">
+                                👍 <span class="vote-count" id="like-positive1">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive1">
+                                👎 <span class="vote-count" id="dislike-positive1">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive1">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive1"></div>
+                </div>
+
+                <!-- Motivation 2 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The happiness of your life depends upon the quality of your thoughts."</p>
+                    <p class="motivation-author">- Marcus Aurelius</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive2">
+                                👍 <span class="vote-count" id="like-positive2">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive2">
+                                👎 <span class="vote-count" id="dislike-positive2">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive2">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive2"></div>
+                </div>
+
+                <!-- Motivation 3 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Positive thinking will let you do everything better than negative thinking will."</p>
+                    <p class="motivation-author">- Zig Ziglar</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive3">
+                                👍 <span class="vote-count" id="like-positive3">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive3">
+                                👎 <span class="vote-count" id="dislike-positive3">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive3">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive3"></div>
+                </div>
+
+                <!-- Motivation 4 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Once you replace negative thoughts with positive ones, you'll start having positive results."</p>
+                    <p class="motivation-author">- Willie Nelson</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive4">
+                                👍 <span class="vote-count" id="like-positive4">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive4">
+                                👎 <span class="vote-count" id="dislike-positive4">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive4">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive4"></div>
+                </div>
+
+                <!-- Motivation 5 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The only difference between a good day and a bad day is your attitude."</p>
+                    <p class="motivation-author">- Dennis S. Brown</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive5">
+                                👍 <span class="vote-count" id="like-positive5">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive5">
+                                👎 <span class="vote-count" id="dislike-positive5">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive5">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive5"></div>
+                </div>
+
+                <!-- Motivation 6 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Keep your face always toward the sunshine - and shadows will fall behind you."</p>
+                    <p class="motivation-author">- Walt Whitman</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive6">
+                                👍 <span class="vote-count" id="like-positive6">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive6">
+                                👎 <span class="vote-count" id="dislike-positive6">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive6">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive6"></div>
+                </div>
+
+                <!-- Motivation 7 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Positive anything is better than negative nothing."</p>
+                    <p class="motivation-author">- Elbert Hubbard</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive7">
+                                👍 <span class="vote-count" id="like-positive7">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive7">
+                                👎 <span class="vote-count" id="dislike-positive7">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive7">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive7"></div>
+                </div>
+
+                <!-- Motivation 8 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"You cannot have a positive life and a negative mind."</p>
+                    <p class="motivation-author">- Joyce Meyer</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive8">
+                                👍 <span class="vote-count" id="like-positive8">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive8">
+                                👎 <span class="vote-count" id="dislike-positive8">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive8">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive8"></div>
+                </div>
+
+                <!-- Motivation 9 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"When you are joyful, when you say yes to life and have fun and project positivity all around you, you become a sun in the center of every constellation, and people want to be near you."</p>
+                    <p class="motivation-author">- Shannon L. Alder</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive9">
+                                👍 <span class="vote-count" id="like-positive9">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive9">
+                                👎 <span class="vote-count" id="dislike-positive9">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive9">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive9"></div>
+                </div>
+
+                <!-- Motivation 10 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The mind is everything. What you think you become."</p>
+                    <p class="motivation-author">- Buddha</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive10">
+                                👍 <span class="vote-count" id="like-positive10">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive10">
+                                👎 <span class="vote-count" id="dislike-positive10">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive10">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive10"></div>
+                </div>
+
+                <!-- Motivation 11 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence."</p>
+                    <p class="motivation-author">- Helen Keller</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive11">
+                                👍 <span class="vote-count" id="like-positive11">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive11">
+                                👎 <span class="vote-count" id="dislike-positive11">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive11">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive11"></div>
+                </div>
+
+                <!-- Motivation 12 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"In every day, there are 1,440 minutes. That means we have 1,440 daily opportunities to make a positive impact."</p>
+                    <p class="motivation-author">- Les Brown</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive12">
+                                👍 <span class="vote-count" id="like-positive12">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive12">
+                                👎 <span class="vote-count" id="dislike-positive12">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive12">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive12"></div>
+                </div>
+
+                <!-- Motivation 13 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The way I see it, if you want the rainbow, you gotta put up with the rain."</p>
+                    <p class="motivation-author">- Dolly Parton</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive13">
+                                👍 <span class="vote-count" id="like-positive13">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive13">
+                                👎 <span class="vote-count" id="dislike-positive13">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive13">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive13"></div>
+                </div>
+
+                <!-- Motivation 14 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"A positive attitude gives you power over your circumstances instead of your circumstances having power over you."</p>
+                    <p class="motivation-author">- Joyce Meyer</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive14">
+                                👍 <span class="vote-count" id="like-positive14">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive14">
+                                👎 <span class="vote-count" id="dislike-positive14">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive14">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive14"></div>
+                </div>
+
+                <!-- Motivation 15 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"When you change your thoughts, remember to also change your world."</p>
+                    <p class="motivation-author">- Norman Vincent Peale</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive15">
+                                👍 <span class="vote-count" id="like-positive15">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive15">
+                                👎 <span class="vote-count" id="dislike-positive15">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive15">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive15"></div>
+                </div>
+
+                <!-- Motivation 16 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Positive thinking is more than just a tagline. It changes the way we behave."</p>
+                    <p class="motivation-author">- Harvey Mackay</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive16">
+                                👍 <span class="vote-count" id="like-positive16">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive16">
+                                👎 <span class="vote-count" id="dislike-positive16">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive16">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive16"></div>
+                </div>
+
+                <!-- Motivation 17 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Every day may not be good, but there's something good in every day."</p>
+                    <p class="motivation-author">- Alice Morse Earle</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive17">
+                                👍 <span class="vote-count" id="like-positive17">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive17">
+                                👎 <span class="vote-count" id="dislike-positive17">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive17">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive17"></div>
+                </div>
+
+                <!-- Motivation 18 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The greatest discovery of all time is that a person can change his future by merely changing his attitude."</p>
+                    <p class="motivation-author">- Oprah Winfrey</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive18">
+                                👍 <span class="vote-count" id="like-positive18">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive18">
+                                👎 <span class="vote-count" id="dislike-positive18">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive18">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive18"></div>
+                </div>
+
+                <!-- Motivation 19 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"You are never too old to set another goal or to dream a new dream."</p>
+                    <p class="motivation-author">- C.S. Lewis</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive19">
+                                👍 <span class="vote-count" id="like-positive19">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive19">
+                                👎 <span class="vote-count" id="dislike-positive19">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive19">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive19"></div>
+                </div>
+
+                <!-- Motivation 20 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Believe you can and you're halfway there."</p>
+                    <p class="motivation-author">- Theodore Roosevelt</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive20">
+                                👍 <span class="vote-count" id="like-positive20">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive20">
+                                👎 <span class="vote-count" id="dislike-positive20">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive20">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive20"></div>
+                </div>
+
+                <!-- Motivation 21 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The positive thinker sees the invisible, feels the intangible, and achieves the impossible."</p>
+                    <p class="motivation-author">- Winston Churchill</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive21">
+                                👍 <span class="vote-count" id="like-positive21">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive21">
+                                👎 <span class="vote-count" id="dislike-positive21">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive21">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive21"></div>
+                </div>
+
+                <!-- Motivation 22 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Your positive action combined with positive thinking results in success."</p>
+                    <p class="motivation-author">- Shiv Khera</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive22">
+                                👍 <span class="vote-count" id="like-positive22">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive22">
+                                👎 <span class="vote-count" id="dislike-positive22">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive22">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive22"></div>
+                </div>
+
+                <!-- Motivation 23 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"A strong, positive self-image is the best possible preparation for success."</p>
+                    <p class="motivation-author">- Joyce Brothers</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive23">
+                                👍 <span class="vote-count" id="like-positive23">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive23">
+                                👎 <span class="vote-count" id="dislike-positive23">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive23">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive23"></div>
+                </div>
+
+                <!-- Motivation 24 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Positive thoughts are not enough. There have to be positive feelings and positive actions."</p>
+                    <p class="motivation-author">- Zig Ziglar</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive24">
+                                👍 <span class="vote-count" id="like-positive24">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive24">
+                                👎 <span class="vote-count" id="dislike-positive24">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive24">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive24"></div>
+                </div>
+
+                <!-- Motivation 25 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The sun himself is weak when he first rises, and gathers strength and courage as the day gets on."</p>
+                    <p class="motivation-author">- Charles Dickens</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="positive25">
+                                👍 <span class="vote-count" id="like-positive25">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="positive25">
+                                👎 <span class="vote-count" id="dislike-positive25">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="positive25">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-positive25"></div>
+                </div>
+
+            </section>
+
+            <!-- Back Button -->
+            <section class="back-section">
+                <a href="motivation.html" class="back-btn">
+                    ← Back to Categories
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">AMBITEX</div>
+                <p class="footer-tagline">Your journey to greatness starts here</p>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Navigation</h3>
+                        <a href="index.html">Home</a>
+                        <a href="about us.html">About Us</a>
+                        <a href="motivation.html">Motivation</a>
+                        <a href="daily motivation.html">Daily Motivation</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Explore</h3>
+                        <a href="shop.html">Shop</a>
+                        <a href="me.html">Creator</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="contact us.html">Get in Touch</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Support</h3>
+                        <a href="contact us.html">Contact Us</a>
+                        <a href="about us.html">About Ambitex</a>
+                        <a href="blog.html">Latest Updates</a>
+                        <a href="shop.html">Product Support</a>
+                         <a href="donate.html">DONATE</a>
+                    </div>
+                </div>
+
+   <div class="social-links">
+     <a href="https://pin.it/50MYEHsW6" class="social-link" target="_blank">
+        <i class="fab fa-pinterest"></i>
+        Pinterest
+    </a>
+    <a href="https://youtube.com/@ambitex_motivation?si=XWl7-xCjdsOm56W7" class="social-link" target="_blank">
+        <i class="fab fa-youtube"></i>
+        YouTube
+    </a>
+    
+    <a href="https://www.tumblr.com/communities/ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tumblr"></i>
+        Tumblr
+    </a>
+    <a href="https://instagram.com/ambitex_i" class="social-link" target="_blank">
+        <i class="fab fa-instagram"></i>
+        Instagram
+    </a>
+    <a href="https://x.com/Ambitex_x" class="social-link" target="_blank">
+        <i class="fab fa-x"></i>
+        X
+    </a>
+    <a href="https://discord.gg/ebrdUGMqD" class="social-link" target="_blank">
+        <i class="fab fa-discord"></i>
+        Discord
+    </a>
+    <a href="https://tiktok.com/@ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tiktok"></i>
+        Tiktok
+    </a>
+</div>
+
+<p class="footer-copyright">&copy; 2025 Ambitex. All rights reserved. <br>Made with  🌟 by KAL-EL | <br>Your journey to greatness continues here</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pop-up Reminder -->
+    <div class="popup-overlay" id="dailyMotivationPopup">
+        <div class="popup-content">
+            <button class="popup-close" id="closePopup">❌</button>
+            <div class="popup-icon">💫</div>
+            <h2 class="popup-title">Don't Miss Your Daily Motivation!</h2>
+            <p class="popup-message">
+                Start your day with inspiration! Visit our Daily Motivation page for 
+                fresh quotes, powerful insights, and the energy boost you need to 
+                conquer your goals today.
+            </p>
+            <div class="popup-buttons">
+                <a href="daily motivation.html" class="popup-btn popup-btn-primary">Get Today's Motivation</a>
+                <button class="popup-btn popup-btn-secondary" id="remindLater">Remind Me Later</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Positive Mindset category motivations data
+        const positiveMotivations = {
+            'positive1': { likes: 0, dislikes: 0, userVote: null },
+            'positive2': { likes: 0, dislikes: 0, userVote: null },
+            'positive3': { likes: 0, dislikes: 0, userVote: null },
+            'positive4': { likes: 0, dislikes: 0, userVote: null },
+            'positive5': { likes: 0, dislikes: 0, userVote: null },
+            'positive6': { likes: 0, dislikes: 0, userVote: null },
+            'positive7': { likes: 0, dislikes: 0, userVote: null },
+            'positive8': { likes: 0, dislikes: 0, userVote: null },
+            'positive9': { likes: 0, dislikes: 0, userVote: null },
+            'positive10': { likes: 0, dislikes: 0, userVote: null },
+            'positive11': { likes: 0, dislikes: 0, userVote: null },
+            'positive12': { likes: 0, dislikes: 0, userVote: null },
+            'positive13': { likes: 0, dislikes: 0, userVote: null },
+            'positive14': { likes: 0, dislikes: 0, userVote: null },
+            'positive15': { likes: 0, dislikes: 0, userVote: null },
+            'positive16': { likes: 0, dislikes: 0, userVote: null },
+            'positive17': { likes: 0, dislikes: 0, userVote: null },
+            'positive18': { likes: 0, dislikes: 0, userVote: null },
+            'positive19': { likes: 0, dislikes: 0, userVote: null },
+            'positive20': { likes: 0, dislikes: 0, userVote: null },
+            'positive21': { likes: 0, dislikes: 0, userVote: null },
+            'positive22': { likes: 0, dislikes: 0, userVote: null },
+            'positive23': { likes: 0, dislikes: 0, userVote: null },
+            'positive24': { likes: 0, dislikes: 0, userVote: null },
+            'positive25': { likes: 0, dislikes: 0, userVote: null }
+        };
+
+        // Load saved data from localStorage
+        function loadMotivationData() {
+            const savedData = localStorage.getItem('ambitexPositiveMotivations');
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                Object.assign(positiveMotivations, parsedData);
+            }
+            updateAllCounts();
+        }
+
+        // Save data to localStorage
+        function saveMotivationData() {
+            localStorage.setItem('ambitexPositiveMotivations', JSON.stringify(positiveMotivations));
+        }
+
+        // Update all vote counts on page
+        function updateAllCounts() {
+            for (const [motivationId, data] of Object.entries(positiveMotivations)) {
+                const likeElement = document.getElementById(`like-${motivationId}`);
+                const dislikeElement = document.getElementById(`dislike-${motivationId}`);
+                
+                if (likeElement) likeElement.textContent = data.likes;
+                if (dislikeElement) dislikeElement.textContent = data.dislikes;
+                
+                // Update button states
+                const likeBtn = document.querySelector(`.like-btn[data-motivation="${motivationId}"]`);
+                const dislikeBtn = document.querySelector(`.dislike-btn[data-motivation="${motivationId}"]`);
+                
+                if (likeBtn) likeBtn.classList.toggle('active', data.userVote === 'like');
+                if (dislikeBtn) dislikeBtn.classList.toggle('active', data.userVote === 'dislike');
+            }
+        }
+
+        // Handle like button click
+        function handleLike(motivationId) {
+            const motivation = positiveMotivations[motivationId];
+            
+            if (motivation.userVote === 'like') {
+                // Remove like
+                motivation.likes--;
+                motivation.userVote = null;
+            } else {
+                // Add like, remove dislike if exists
+                if (motivation.userVote === 'dislike') {
+                    motivation.dislikes--;
+                }
+                motivation.likes++;
+                motivation.userVote = 'like';
+            }
+            
+            saveMotivationData();
+            updateAllCounts();
+        }
+
+        // Handle dislike button click
+        function handleDislike(motivationId) {
+            const motivation = positiveMotivations[motivationId];
+            
+            if (motivation.userVote === 'dislike') {
+                // Remove dislike
+                motivation.dislikes--;
+                motivation.userVote = null;
+            } else {
+                // Add dislike, remove like if exists
+                if (motivation.userVote === 'like') {
+                    motivation.likes--;
+                }
+                motivation.dislikes++;
+                motivation.userVote = 'dislike';
+            }
+            
+            saveMotivationData();
+            updateAllCounts();
+        }
+
+        // Handle save button click
+        function handleSave(motivationId) {
+            const messageBox = document.getElementById(`message-${motivationId}`);
+            messageBox.textContent = "Feature coming soon, can't save motivation at the moment";
+            messageBox.style.display = 'block';
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Like buttons
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.like-btn').dataset.motivation;
+                    handleLike(motivationId);
+                });
+            });
+
+            // Dislike buttons
+            document.querySelectorAll('.dislike-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.dislike-btn').dataset.motivation;
+                    handleDislike(motivationId);
+                });
+            });
+
+            // Save buttons
+            document.querySelectorAll('.save-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.save-btn').dataset.motivation;
+                    handleSave(motivationId);
+                });
+            });
+        }
+
+        // Pop-up functionality
+        const popup = document.getElementById('dailyMotivationPopup');
+        const closePopup = document.getElementById('closePopup');
+        const remindLater = document.getElementById('remindLater');
+
+        function showPopup() {
+            const lastPopupClose = localStorage.getItem('lastPopupClose');
+            const today = new Date().toDateString();
+            
+            if (lastPopupClose !== today) {
+                popup.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function hidePopup() {
+            popup.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            localStorage.setItem('lastPopupClose', new Date().toDateString());
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMotivationData();
+            initializeEventListeners();
+            
+            // Popup event listeners
+            closePopup.addEventListener('click', hidePopup);
+            remindLater.addEventListener('click', hidePopup);
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) hidePopup();
+            });
+
+            // Show popup after delay
+            setTimeout(showPopup, 3000);
+        });
+    </script>
+</body>
+</html>

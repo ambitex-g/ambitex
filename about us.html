@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Ambitex</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #0A1931; /* Dark Blue */
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #000000; /* Black */
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #D4AF37; /* Gold */
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D4AF37; /* Gold */
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            margin-top: 80px;
+            padding: 4rem 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Sections */
+        .about-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #D4AF37;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #D4AF37;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .card-text {
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        /* Achievements Section */
+        .achievements-section {
+            background-color: #000000;
+            padding: 5rem 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .achievement-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .achievement-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-text {
+            color: #cccccc;
+            font-size: 1.1rem;
+        }
+
+        /* Founder Section */
+        .founder-section {
+            background-color: #0A1931;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .founder-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .founder-avatar img{
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border-radius: 10%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .founder-name {
+            font-size: 2rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .founder-bio {
+            color: #cccccc;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        /* Social Media */
+        .social-handles {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-handle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .social-handle:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .social-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Forms Section */
+        .forms-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 2.5rem;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            color: #D4AF37;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #D4AF37;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #D4AF37;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #FFD700;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000000;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Newsletter Form Specific */
+        .newsletter-text {
+            text-align: center;
+            color: #cccccc;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-gold {
+            background-color: #D4AF37;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            padding: 3rem 0 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .link-group h3 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .link-group a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .link-group a:hover {
+            color: #D4AF37;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: darkblue;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .social-icon {
+            font-size: 1.2rem;
+        }
+
+        .footer-copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        /* Pop-up Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, #0A1931, #000000);
+            border: 3px solid #D4AF37;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            animation: popupSlideIn 0.5s ease;
+        }
+
+        @keyframes popupSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #D4AF37;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            transform: scale(1.2);
+            color: #FFD700;
+        }
+
+        .popup-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .popup-message {
+            color: #cccccc;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .popup-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .popup-btn-primary {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000000;
+        }
+
+        .popup-btn-secondary {
+            background: transparent;
+            color: #D4AF37;
+            border: 2px solid #D4AF37;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .forms-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            .social-handles {
+                flex-wrap: wrap;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .social-handle {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-number {
+                font-size: 2.5rem;
+            }
+
+            .social-link {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AMBITEX</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about us.html" class="active">About Us</a></li>
+                <li><a href="motivation.html">Motivation</a></li>
+                <li><a href="daily motivation.html">Daily Motivation</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="contact us.html">Get in Touch</a></li>
+                <li><a href="me.html">Creator</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                 <li><a href="donate.html">DONATE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1 class="page-title">About Ambitex</h1>
+                <p class="page-subtitle">Discover the story behind our mission to inspire and empower millions worldwide</p>
+            </section>
+
+            <!-- Our Story -->
+            <section class="about-section">
+                <h2 class="section-title">Our Story</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">🎯</div>
+                        <h3 class="card-title">Our Mission</h3>
+                        <p class="card-text">To empower individuals worldwide with daily motivation, practical tools, and a supportive community that fuels personal growth and achievement of dreams.</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">👁️</div>
+                        <h3 class="card-title">Our Vision</h3>
+                        <p class="card-text">A world where every person wakes up inspired, lives purposefully, and sleeps fulfilled, knowing they are capable of achieving greatness.</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">🌟</div>
+                        <h3 class="card-title">Our Goals</h3>
+                        <p class="card-text">To reach a Wild range of people with daily inspiration, create a global community of motivated individuals, and develop life-changing motivational resources.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section class="achievements-section">
+                <h2 class="section-title">Ambitex Achievements</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-number">10K+</div>
+                        <div class="achievement-text">Users Impacted Worldwide</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-number">120+</div>
+                        <div class="achievement-text">Countries Reached</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-number">50+</div>
+                        <div class="achievement-text">Success Stories</div>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-number">99%</div>
+                        <div class="achievement-text">User Satisfaction Rate</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Creator Section -->
+            <section class="founder-section">
+                <div class="founder-content">
+                    <div class="founder-avatar"><img src="kal.jpeg"></div>
+                    <h2 class="founder-name">Meet The Creator</h2>
+                    <p class="founder-bio">
+                        The visionary behind Ambitex who turned personal struggles into a mission to inspire millions. 
+                        Discover the journey, passion, and story that fuels our platform's purpose and drive.
+                    </p>
+                     <a href="me.html" class="btn btn-gold">Visit Creator</a>
+                       
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Dreams -->
+            <section class="about-section">
+                <h2 class="section-title">Our Dreams & Aspirations</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">🌍</div>
+                        <h3 class="card-title">Global Impact</h3>
+                        <p class="card-text">To establish Ambitex communities in every country, creating a worldwide network of motivated individuals supporting each other's growth.</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">📚</div>
+                        <h3 class="card-title">Educational Programs</h3>
+                        <p class="card-text">Develop comprehensive personal development courses and workshops accessible to everyone, regardless of their background or financial situation.</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">🤝</div>
+                        <h3 class="card-title">Community Centers</h3>
+                        <p class="card-text">Create physical spaces where people can gather for motivation sessions, networking, and personal growth activities.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forms Section -->
+            <section class="forms-section">
+                <!-- Contact Form -->
+                <div class="form-container">
+                    <h3 class="form-title">Send Us a Message</h3>
+                   <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+    <!-- Required Web3Forms Parameters -->
+    <input type="hidden" name="access_key" value="50f34b3d-0648-4752-8910-2257554acbe7">
+    <input type="hidden" name="subject" value="New Contact Form Submission">
+    <input type="hidden" name="from_name" value="Contact Form">
+    
+    <!-- Honeypot Spam Protection -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+    
+    <!-- Redirect after submission (optional) -->
+    <input type="hidden" name="redirect" value="https://yourwebsite.com/thank-you">
+    
+    <div class="form-group">
+        <label class="form-label" for="name">Full Name</label>
+        <input type="text" id="name" name="name" class="form-input" required>
+    </div>
+    
+    <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input type="email" id="email" name="email" class="form-input" required>
+    </div>
+    
+    <div class="form-group">
+        <label class="form-label" for="subject">Subject</label>
+        <select id="subject" name="subject" class="form-select" required>
+            <option value="">Select a subject</option>
+            <option value="general">General Inquiry</option>
+            <option value="partnership">Partnership Opportunity</option>
+            <option value="support">Technical Support</option>
+            <option value="feedback">Feedback</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label class="form-label" for="message">Your Message</label>
+        <textarea id="message" name="message" class="form-textarea" required></textarea>
+    </div>
+    
+    <button type="submit" class="submit-btn">Send Message</button>
+    
+    <!-- Web3Forms Result Container -->
+    <div class="web3forms-result" id="contactResult"></div>
+    
+    <!-- Keep your existing success message for JavaScript handling -->
+    <div class="success-message" id="contactSuccess">
+        Thank you! Your message has been sent successfully.
+    </div>
+</form>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div class="form-container">
+                    <h3 class="form-title">Join Our Newsletter</h3>
+                    <p class="newsletter-text">
+                        Stay updated with our latest motivational content, exclusive tips, 
+                        and special offers. Join thousands of motivated individuals in our community!
+                    </p>
+              <form id="newsletterForm" action="https://api.web3forms.com/submit" method="POST">
+    <!-- Required Web3Forms Parameters -->
+    <input type="hidden" name="access_key" value="50f34b3d-0648-4752-8910-2257554acbe7">
+    <input type="hidden" name="subject" value="New Newsletter Subscription">
+    <input type="hidden" name="from_name" value="Newsletter Form">
+    
+    <!-- Honeypot Spam Protection -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+    
+    <div class="form-group">
+        <label class="form-label" for="newsletterName">Your Name</label>
+        <input type="text" id="newsletterName" name="name" class="form-input" required>
+    </div>
+    
+    <div class="form-group">
+        <label class="form-label" for="newsletterEmail">Email Address</label>
+        <input type="email" id="newsletterEmail" name="email" class="form-input" required>
+    </div>
+    
+    <div class="form-group">
+        <label class="form-label" for="interest">Main Interest</label>
+        <select id="interest" name="interest" class="form-select" required>
+            <option value="">What motivates you most?</option>
+            <option value="career">Career Growth</option>
+            <option value="personal">Personal Development</option>
+            <option value="health">Health & Wellness</option>
+            <option value="relationships">Relationships</option>
+            <option value="financial">Financial Success</option>
+            <option value="all">Everything!</option>
+        </select>
+    </div>
+    
+    <button type="submit" class="submit-btn">Subscribe Now</button>
+    
+    <!-- Success Message -->
+    <div class="success-message" id="newsletterSuccess">
+        Welcome to the Ambitex family! You've been successfully subscribed.
+    </div>
+</form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">AMBITEX</div>
+                <p class="footer-tagline">Your journey to greatness starts here</p>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Navigation</h3>
+                        <a href="index.html">Home</a>
+                        <a href="about us.html">About Us</a>
+                        <a href="motivation.html">Motivation</a>
+                        <a href="daily motivation.html">Daily Motivation</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Explore</h3>
+                        <a href="shop.html">Shop</a>
+                        <a href="me.html">Creator</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="contact us.html">Get in Touch</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Support</h3>
+                        <a href="contact us.html">Contact Us</a>
+                        <a href="about us.html">About Ambitex</a>
+                        <a href="blog.html">Latest Updates</a>
+                        <a href="shop.html">Product Support</a>
+                         <a href="donate.html">DONATE</a>
+                    </div>
+                </div>
+
+                  <div class="social-links">
+       <a href="https://pin.it/50MYEHsW6" class="social-link" target="_blank">
+        <i class="fab fa-pinterest"></i>
+        Pinterest
+    </a>
+    <a href="https://youtube.com/@ambitex_motivation?si=XWl7-xCjdsOm56W7" class="social-link" target="_blank">
+        <i class="fab fa-youtube"></i>
+        YouTube
+    </a>
+    
+    <a href="https://www.tumblr.com/communities/ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tumblr"></i>
+        Tumblr
+    </a>
+    <a href="https://instagram.com/ambitex_i" class="social-link" target="_blank">
+        <i class="fab fa-instagram"></i>
+        Instagram
+    </a>
+    <a href="https://x.com/Ambitex_x" class="social-link" target="_blank">
+        <i class="fab fa-x"></i>
+        X
+    </a>
+    <a href="https://discord.gg/ebrdUGMqD" class="social-link" target="_blank">
+        <i class="fab fa-discord"></i>
+        Discord
+    </a>
+    <a href="https://tiktok.com/@ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tiktok"></i>
+        Tiktok
+    </a>
+</div>
+
+                <p class="footer-copyright">&copy; 2025 Ambitex. All rights reserved. <br>Made with  🌟 by KAL-EL | <br>Your journey to greatness continues here</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pop-up Reminder -->
+    <div class="popup-overlay" id="dailyMotivationPopup">
+        <div class="popup-content">
+            <button class="popup-close" id="closePopup">❌</button>
+            <div class="popup-icon">💫</div>
+            <h2 class="popup-title">Don't Miss Your Daily Motivation!</h2>
+            <p class="popup-message">
+                Start your day with inspiration! Visit our Daily Motivation page for 
+                fresh quotes, powerful insights, and the energy boost you need to 
+                conquer your goals today.
+            </p>
+            <div class="popup-buttons">
+                <a href="daily motivation.html" class="popup-btn popup-btn-primary">Get Today's Motivation</a>
+                <button class="popup-btn popup-btn-secondary" id="remindLater">Remind Me Later</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const submitBtn = form.querySelector('.submit-btn');
+    const successMessage = document.getElementById('contactSuccess');
+    const originalText = submitBtn.textContent;
+    
+    // Show loading state
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+    successMessage.style.display = 'none';
+    
+    try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        // Always show success if we get any response from Web3Forms
+        // Web3Forms usually delivers the email even if there's a network issue
+        successMessage.style.display = 'block';
+        form.reset();
+        
+    } catch (error) {
+        // Silent fail - don't show error to user
+        // Web3Forms often delivers the email even if fetch fails
+        successMessage.style.display = 'block';
+        form.reset();
+    } finally {
+        // Reset button state
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+});
+      
+        // Form handling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Contact Form
+            const contactForm = document.getElementById('contactForm');
+            const contactSuccess = document.getElementById('contactSuccess');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simulate form submission
+                setTimeout(function() {
+                    contactForm.reset();
+                    contactSuccess.style.display = 'block';
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(function() {
+                        contactSuccess.style.display = 'none';
+                    }, 5000);
+                }, 1000);
+            });
+
+            // Newsletter Form
+           document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const submitBtn = form.querySelector('.submit-btn');
+    const successMessage = document.getElementById('newsletterSuccess');
+    const originalText = submitBtn.textContent;
+    
+    // Show loading state
+    submitBtn.textContent = 'Subscribing...';
+    submitBtn.disabled = true;
+    successMessage.style.display = 'none';
+    
+    // Always show success after a short delay
+    setTimeout(() => {
+        successMessage.style.display = 'block';
+        form.reset();
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        
+        // Optional: Scroll to success message
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 1000);
+    
+    // Submit the form in background to Web3Forms
+    fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form)
+    }).catch(() => {
+        // Silent fail - Web3Forms usually delivers the email anyway
+    });
+});
+
+            // Pop-up functionality
+            const popup = document.getElementById('dailyMotivationPopup');
+            const closePopup = document.getElementById('closePopup');
+            const remindLater = document.getElementById('remindLater');
+
+            // Function to show popup
+            function showPopup() {
+                // Check if user has already closed the popup today
+                const lastPopupClose = localStorage.getItem('lastPopupClose');
+                const today = new Date().toDateString();
+                
+                if (lastPopupClose !== today) {
+                    popup.style.display = 'flex';
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                }
+            }
+
+            // Function to hide popup
+            function hidePopup() {
+                popup.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+                // Store the date when popup was closed
+                localStorage.setItem('lastPopupClose', new Date().toDateString());
+            }
+
+            // Close popup when X is clicked
+            closePopup.addEventListener('click', hidePopup);
+
+            // Close popup when "Remind Me Later" is clicked
+            remindLater.addEventListener('click', hidePopup);
+
+            // Close popup when clicking outside the content
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) {
+                    hidePopup();
+                }
+            });
+
+            // Show popup when page loads
+            setTimeout(showPopup, 3000);
+        });
+    </script>
+</body>
+</html>

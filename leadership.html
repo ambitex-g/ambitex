@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Motivations - Ambitex</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #0A1931; /* Dark Blue */
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #000000; /* Black */
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px/10px rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #D4AF37; /* Gold */
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D4AF37; /* Gold */
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            margin-top: 80px;
+            padding: 4rem 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Motivations Grid */
+        .motivations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .motivation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .motivation-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .motivation-author {
+            color: #D4AF37;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .vote-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .vote-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #D4AF37;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .vote-btn.active {
+            background: #D4AF37;
+            color: #000000;
+        }
+
+        .vote-count {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .save-btn {
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Message Box */
+        .message-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Back Button */
+        .back-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            padding: 3rem 0 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .link-group h3 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .link-group a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .link-group a:hover {
+            color: #D4AF37;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: darkblue;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .social-icon {
+            font-size: 1.2rem;
+        }
+
+        .footer-copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        /* Pop-up Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, #0A1931, #000000);
+            border: 3px solid #D4AF37;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            animation: popupSlideIn 0.5s ease;
+        }
+
+        @keyframes popupSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #D4AF37;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            transform: scale(1.2);
+            color: #FFD700;
+        }
+
+        .popup-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .popup-message {
+            color: #cccccc;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .popup-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .popup-btn-primary {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000000;
+        }
+
+        .popup-btn-secondary {
+            background: transparent;
+            color: #D4AF37;
+            border: 2px solid #D4AF37;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .motivations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .vote-buttons {
+                justify-content: center;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .motivation-card {
+                padding: 2rem;
+            }
+
+            .vote-btn, .save-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .social-link {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AMBITEX</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about us.html">About Us</a></li>
+                <li><a href="motivation.html" class="active">Motivation</a></li>
+                <li><a href="daily motivation.html">Daily Motivation</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="contact us.html">Get in Touch</a></li>
+                <li><a href="me.html">Creator</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="donate.html">DONATE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div class="category-icon">👑</div>
+                <h1 class="page-title">Leadership</h1>
+                <p class="page-subtitle">25 powerful motivations to inspire exceptional leadership and empower others to achieve greatness</p>
+            </section>
+
+            <!-- Motivations Grid -->
+            <section class="motivations-grid">
+                <!-- Motivation 1 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is not about being in charge. It is about taking care of those in your charge."</p>
+                    <p class="motivation-author">- Simon Sinek</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership1">
+                                👍 <span class="vote-count" id="like-leadership1">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership1">
+                                👎 <span class="vote-count" id="dislike-leadership1">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership1">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership1"></div>
+                </div>
+
+                <!-- Motivation 2 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The greatest leader is not necessarily the one who does the greatest things. He is the one that gets the people to do the greatest things."</p>
+                    <p class="motivation-author">- Ronald Reagan</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership2">
+                                👍 <span class="vote-count" id="like-leadership2">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership2">
+                                👎 <span class="vote-count" id="dislike-leadership2">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership2">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership2"></div>
+                </div>
+
+                <!-- Motivation 3 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"A leader is one who knows the way, goes the way, and shows the way."</p>
+                    <p class="motivation-author">- John C. Maxwell</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership3">
+                                👍 <span class="vote-count" id="like-leadership3">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership3">
+                                👎 <span class="vote-count" id="dislike-leadership3">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership3">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership3"></div>
+                </div>
+
+                <!-- Motivation 4 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is the capacity to translate vision into reality."</p>
+                    <p class="motivation-author">- Warren Bennis</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership4">
+                                👍 <span class="vote-count" id="like-leadership4">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership4">
+                                👎 <span class="vote-count" id="dislike-leadership4">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership4">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership4"></div>
+                </div>
+
+                <!-- Motivation 5 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The function of leadership is to produce more leaders, not more followers."</p>
+                    <p class="motivation-author">- Ralph Nader</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership5">
+                                👍 <span class="vote-count" id="like-leadership5">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership5">
+                                👎 <span class="vote-count" id="dislike-leadership5">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership5">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership5"></div>
+                </div>
+
+                <!-- Motivation 6 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Before you are a leader, success is all about growing yourself. When you become a leader, success is all about growing others."</p>
+                    <p class="motivation-author">- Jack Welch</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership6">
+                                👍 <span class="vote-count" id="like-leadership6">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership6">
+                                👎 <span class="vote-count" id="dislike-leadership6">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership6">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership6"></div>
+                </div>
+
+                <!-- Motivation 7 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Innovation distinguishes between a leader and a follower."</p>
+                    <p class="motivation-author">- Steve Jobs</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership7">
+                                👍 <span class="vote-count" id="like-leadership7">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership7">
+                                👎 <span class="vote-count" id="dislike-leadership7">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership7">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership7"></div>
+                </div>
+
+                <!-- Motivation 8 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The art of leadership is saying no, not yes. It is very easy to say yes."</p>
+                    <p class="motivation-author">- Tony Blair</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership8">
+                                👍 <span class="vote-count" id="like-leadership8">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership8">
+                                👎 <span class="vote-count" id="dislike-leadership8">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership8">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership8"></div>
+                </div>
+
+                <!-- Motivation 9 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is not about titles, positions or flowcharts. It is about one life influencing another."</p>
+                    <p class="motivation-author">- John C. Maxwell</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership9">
+                                👍 <span class="vote-count" id="like-leadership9">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership9">
+                                👎 <span class="vote-count" id="dislike-leadership9">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership9">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership9"></div>
+                </div>
+
+                <!-- Motivation 10 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"A genuine leader is not a searcher for consensus but a molder of consensus."</p>
+                    <p class="motivation-author">- Martin Luther King Jr.</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership10">
+                                👍 <span class="vote-count" id="like-leadership10">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership10">
+                                👎 <span class="vote-count" id="dislike-leadership10">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership10">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership10"></div>
+                </div>
+
+                <!-- Motivation 11 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The key to successful leadership today is influence, not authority."</p>
+                    <p class="motivation-author">- Kenneth Blanchard</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership11">
+                                👍 <span class="vote-count" id="like-leadership11">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership11">
+                                👎 <span class="vote-count" id="dislike-leadership11">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership11">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership11"></div>
+                </div>
+
+                <!-- Motivation 12 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is the ability to guide others without force into a direction or decision that leaves them still feeling empowered and accomplished."</p>
+                    <p class="motivation-author">- Lisa Cash Hanson</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership12">
+                                👍 <span class="vote-count" id="like-leadership12">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership12">
+                                👎 <span class="vote-count" id="dislike-leadership12">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership12">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership12"></div>
+                </div>
+
+                <!-- Motivation 13 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The challenge of leadership is to be strong, but not rude; be kind, but not weak; be bold, but not bully; be thoughtful, but not lazy; be humble, but not timid; be proud, but not arrogant; have humor, but without folly."</p>
+                    <p class="motivation-author">- Jim Rohn</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership13">
+                                👍 <span class="vote-count" id="like-leadership13">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership13">
+                                👎 <span class="vote-count" id="dislike-leadership13">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership13">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership13"></div>
+                </div>
+
+                <!-- Motivation 14 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is not about being the best. Leadership is about making everyone else better."</p>
+                    <p class="motivation-author">- Unknown</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership14">
+                                👍 <span class="vote-count" id="like-leadership14">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership14">
+                                👎 <span class="vote-count" id="dislike-leadership14">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership14">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership14"></div>
+                </div>
+
+                <!-- Motivation 15 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The growth and development of people is the highest calling of leadership."</p>
+                    <p class="motivation-author">- Harvey S. Firestone</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership15">
+                                👍 <span class="vote-count" id="like-leadership15">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership15">
+                                👎 <span class="vote-count" id="dislike-leadership15">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership15">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership15"></div>
+                </div>
+
+                <!-- Motivation 16 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"A leader takes people where they want to go. A great leader takes people where they don't necessarily want to go, but ought to be."</p>
+                    <p class="motivation-author">- Rosalynn Carter</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership16">
+                                👍 <span class="vote-count" id="like-leadership16">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership16">
+                                👎 <span class="vote-count" id="dislike-leadership16">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership16">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership16"></div>
+                </div>
+
+                <!-- Motivation 17 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is the capacity to influence others through inspiration motivated by passion, generated by vision, produced by a conviction, ignited by a purpose."</p>
+                    <p class="motivation-author">- Myles Munroe</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership17">
+                                👍 <span class="vote-count" id="like-leadership17">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership17">
+                                👎 <span class="vote-count" id="dislike-leadership17">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership17">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership17"></div>
+                </div>
+
+                <!-- Motivation 18 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The greatest leaders mobilize others by coalescing people around a shared vision."</p>
+                    <p class="motivation-author">- Ken Blanchard</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership18">
+                                👍 <span class="vote-count" id="like-leadership18">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership18">
+                                👎 <span class="vote-count" id="dislike-leadership18">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership18">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership18"></div>
+                </div>
+
+                <!-- Motivation 19 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is not about being in the spotlight. It's about making others shine."</p>
+                    <p class="motivation-author">- Unknown</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership19">
+                                👍 <span class="vote-count" id="like-leadership19">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership19">
+                                👎 <span class="vote-count" id="dislike-leadership19">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership19">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership19"></div>
+                </div>
+
+                <!-- Motivation 20 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The measure of leadership is not the quality of the head, but the tone of the body. The leaders who work most effectively, it seems to me, never say 'I'. They think 'we'; they think 'team'."</p>
+                    <p class="motivation-author">- Peter Drucker</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership20">
+                                👍 <span class="vote-count" id="like-leadership20">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership20">
+                                👎 <span class="vote-count" id="dislike-leadership20">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership20">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership20"></div>
+                </div>
+
+                <!-- Motivation 21 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"True leadership lies in guiding others to success. In ensuring that everyone is performing at their best, doing the work they are pledged to do and doing it well."</p>
+                    <p class="motivation-author">- Bill Owens</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership21">
+                                👍 <span class="vote-count" id="like-leadership21">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership21">
+                                👎 <span class="vote-count" id="dislike-leadership21">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership21">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership21"></div>
+                </div>
+
+                <!-- Motivation 22 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is the ability to get extraordinary achievement from ordinary people."</p>
+                    <p class="motivation-author">- Brian Tracy</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership22">
+                                👍 <span class="vote-count" id="like-leadership22">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership22">
+                                👎 <span class="vote-count" id="dislike-leadership22">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership22">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership22"></div>
+                </div>
+
+                <!-- Motivation 23 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The task of leadership is not to put greatness into people, but to elicit it, for the greatness is there already."</p>
+                    <p class="motivation-author">- John Buchan</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership23">
+                                👍 <span class="vote-count" id="like-leadership23">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership23">
+                                👎 <span class="vote-count" id="dislike-leadership23">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership23">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership23"></div>
+                </div>
+
+                <!-- Motivation 24 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Leadership is not about being in control. It's about creating an environment where everyone can contribute their best."</p>
+                    <p class="motivation-author">- Simon Sinek</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership24">
+                                👍 <span class="vote-count" id="like-leadership24">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership24">
+                                👎 <span class="vote-count" id="dislike-leadership24">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership24">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership24"></div>
+                </div>
+
+                <!-- Motivation 25 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The best leaders are those most interested in surrounding themselves with assistants and associates smarter than they are."</p>
+                    <p class="motivation-author">- John C. Maxwell</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="leadership25">
+                                👍 <span class="vote-count" id="like-leadership25">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="leadership25">
+                                👎 <span class="vote-count" id="dislike-leadership25">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="leadership25">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-leadership25"></div>
+                </div>
+
+            </section>
+
+            <!-- Back Button -->
+            <section class="back-section">
+                <a href="motivation.html" class="back-btn">
+                    ← Back to Categories
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">AMBITEX</div>
+                <p class="footer-tagline">Your journey to greatness starts here</p>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Navigation</h3>
+                        <a href="index.html">Home</a>
+                        <a href="about us.html">About Us</a>
+                        <a href="motivation.html">Motivation</a>
+                        <a href="daily motivation.html">Daily Motivation</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Explore</h3>
+                        <a href="shop.html">Shop</a>
+                        <a href="me.html">Creator</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="contact us.html">Get in Touch</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Support</h3>
+                        <a href="contact us.html">Contact Us</a>
+                        <a href="about us.html">About Ambitex</a>
+                        <a href="blog.html">Latest Updates</a>
+                        <a href="shop.html">Product Support</a>
+                         <a href="donate.html">DONATE</a>
+                    </div>
+                </div>
+
+   <div class="social-links">
+    <a href="https://pin.it/50MYEHsW6" class="social-link" target="_blank">
+        <i class="fab fa-pinterest"></i>
+        Pinterest
+    </a>
+    <a href="https://youtube.com/@ambitex_motivation?si=XWl7-xCjdsOm56W7" class="social-link" target="_blank">
+        <i class="fab fa-youtube"></i>
+        YouTube
+    </a>
+    
+    <a href="https://www.tumblr.com/communities/ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tumblr"></i>
+        Tumblr
+    </a>
+    <a href="https://instagram.com/ambitex_i" class="social-link" target="_blank">
+        <i class="fab fa-instagram"></i>
+        Instagram
+    </a>
+    <a href="https://x.com/Ambitex_x" class="social-link" target="_blank">
+        <i class="fab fa-x"></i>
+        X
+    </a>
+    <a href="https://discord.gg/ebrdUGMqD" class="social-link" target="_blank">
+        <i class="fab fa-discord"></i>
+        Discord
+    </a>
+    <a href="https://tiktok.com/@ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tiktok"></i>
+        Tiktok
+    </a>
+</div>
+
+  <p class="footer-copyright">&copy; 2025 Ambitex. All rights reserved. <br>Made with  🌟 by KAL-EL | <br>Your journey to greatness continues here</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pop-up Reminder -->
+    <div class="popup-overlay" id="dailyMotivationPopup">
+        <div class="popup-content">
+            <button class="popup-close" id="closePopup">❌</button>
+            <div class="popup-icon">💫</div>
+            <h2 class="popup-title">Don't Miss Your Daily Motivation!</h2>
+            <p class="popup-message">
+                Start your day with inspiration! Visit our Daily Motivation page for 
+                fresh quotes, powerful insights, and the energy boost you need to 
+                conquer your goals today.
+            </p>
+            <div class="popup-buttons">
+                <a href="daily motivation.html" class="popup-btn popup-btn-primary">Get Today's Motivation</a>
+                <button class="popup-btn popup-btn-secondary" id="remindLater">Remind Me Later</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Leadership category motivations data
+        const leadershipMotivations = {
+            'leadership1': { likes: 0, dislikes: 0, userVote: null },
+            'leadership2': { likes: 0, dislikes: 0, userVote: null },
+            'leadership3': { likes: 0, dislikes: 0, userVote: null },
+            'leadership4': { likes: 0, dislikes: 0, userVote: null },
+            'leadership5': { likes: 0, dislikes: 0, userVote: null },
+            'leadership6': { likes: 0, dislikes: 0, userVote: null },
+            'leadership7': { likes: 0, dislikes: 0, userVote: null },
+            'leadership8': { likes: 0, dislikes: 0, userVote: null },
+            'leadership9': { likes: 0, dislikes: 0, userVote: null },
+            'leadership10': { likes: 0, dislikes: 0, userVote: null },
+            'leadership11': { likes: 0, dislikes: 0, userVote: null },
+            'leadership12': { likes: 0, dislikes: 0, userVote: null },
+            'leadership13': { likes: 0, dislikes: 0, userVote: null },
+            'leadership14': { likes: 0, dislikes: 0, userVote: null },
+            'leadership15': { likes: 0, dislikes: 0, userVote: null },
+            'leadership16': { likes: 0, dislikes: 0, userVote: null },
+            'leadership17': { likes: 0, dislikes: 0, userVote: null },
+            'leadership18': { likes: 0, dislikes: 0, userVote: null },
+            'leadership19': { likes: 0, dislikes: 0, userVote: null },
+            'leadership20': { likes: 0, dislikes: 0, userVote: null },
+            'leadership21': { likes: 0, dislikes: 0, userVote: null },
+            'leadership22': { likes: 0, dislikes: 0, userVote: null },
+            'leadership23': { likes: 0, dislikes: 0, userVote: null },
+            'leadership24': { likes: 0, dislikes: 0, userVote: null },
+            'leadership25': { likes: 0, dislikes: 0, userVote: null }
+        };
+
+        // Load saved data from localStorage
+        function loadMotivationData() {
+            const savedData = localStorage.getItem('ambitexLeadershipMotivations');
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                Object.assign(leadershipMotivations, parsedData);
+            }
+            updateAllCounts();
+        }
+
+        // Save data to localStorage
+        function saveMotivationData() {
+            localStorage.setItem('ambitexLeadershipMotivations', JSON.stringify(leadershipMotivations));
+        }
+
+        // Update all vote counts on page
+        function updateAllCounts() {
+            for (const [motivationId, data] of Object.entries(leadershipMotivations)) {
+                const likeElement = document.getElementById(`like-${motivationId}`);
+                const dislikeElement = document.getElementById(`dislike-${motivationId}`);
+                
+                if (likeElement) likeElement.textContent = data.likes;
+                if (dislikeElement) dislikeElement.textContent = data.dislikes;
+                
+                // Update button states
+                const likeBtn = document.querySelector(`.like-btn[data-motivation="${motivationId}"]`);
+                const dislikeBtn = document.querySelector(`.dislike-btn[data-motivation="${motivationId}"]`);
+                
+                if (likeBtn) likeBtn.classList.toggle('active', data.userVote === 'like');
+                if (dislikeBtn) dislikeBtn.classList.toggle('active', data.userVote === 'dislike');
+            }
+        }
+
+        // Handle like button click
+        function handleLike(motivationId) {
+            const motivation = leadershipMotivations[motivationId];
+            
+            if (motivation.userVote === 'like') {
+                // Remove like
+                motivation.likes--;
+                motivation.userVote = null;
+            } else {
+                // Add like, remove dislike if exists
+                if (motivation.userVote === 'dislike') {
+                    motivation.dislikes--;
+                }
+                motivation.likes++;
+                motivation.userVote = 'like';
+            }
+            
+            saveMotivationData();
+            updateAllCounts();
+        }
+
+        // Handle dislike button click
+        function handleDislike(motivationId) {
+            const motivation = leadershipMotivations[motivationId];
+            
+            if (motivation.userVote === 'dislike') {
+                // Remove dislike
+                motivation.dislikes--;
+                motivation.userVote = null;
+            } else {
+                // Add dislike, remove like if exists
+                if (motivation.userVote === 'like') {
+                    motivation.likes--;
+                }
+                motivation.dislikes++;
+                motivation.userVote = 'dislike';
+            }
+            
+            saveMotivationData();
+            updateAllCounts();
+        }
+
+        // Handle save button click
+        function handleSave(motivationId) {
+            const messageBox = document.getElementById(`message-${motivationId}`);
+            messageBox.textContent = "Feature coming soon, can't save motivation at the moment";
+            messageBox.style.display = 'block';
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Like buttons
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.like-btn').dataset.motivation;
+                    handleLike(motivationId);
+                });
+            });
+
+            // Dislike buttons
+            document.querySelectorAll('.dislike-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.dislike-btn').dataset.motivation;
+                    handleDislike(motivationId);
+                });
+            });
+
+            // Save buttons
+            document.querySelectorAll('.save-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.save-btn').dataset.motivation;
+                    handleSave(motivationId);
+                });
+            });
+        }
+
+        // Pop-up functionality
+        const popup = document.getElementById('dailyMotivationPopup');
+        const closePopup = document.getElementById('closePopup');
+        const remindLater = document.getElementById('remindLater');
+
+        function showPopup() {
+            const lastPopupClose = localStorage.getItem('lastPopupClose');
+            const today = new Date().toDateString();
+            
+            if (lastPopupClose !== today) {
+                popup.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function hidePopup() {
+            popup.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            localStorage.setItem('lastPopupClose', new Date().toDateString());
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMotivationData();
+            initializeEventListeners();
+            
+            // Popup event listeners
+            closePopup.addEventListener('click', hidePopup);
+            remindLater.addEventListener('click', hidePopup);
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) hidePopup();
+            });
+
+            // Show popup after delay
+            setTimeout(showPopup, 3000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Growth Motivations - Ambitex</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #0A1931; /* Dark Blue */
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #000000; /* Black */
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #D4AF37; /* Gold */
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D4AF37; /* Gold */
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            margin-top: 80px;
+            padding: 4rem 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Motivations Grid */
+        .motivations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .motivation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .motivation-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .motivation-author {
+            color: #D4AF37;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .vote-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .vote-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #D4AF37;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .vote-btn.active {
+            background: #D4AF37;
+            color: #000000;
+        }
+
+        .vote-count {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .save-btn {
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Message Box */
+        .message-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Back Button */
+        .back-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #000000;
+            padding: 3rem 0 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .link-group h3 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .link-group a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .link-group a:hover {
+            color: #D4AF37;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: darkblue;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .social-icon {
+            font-size: 1.2rem;
+        }
+
+        .footer-copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+
+        /* Pop-up Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, #0A1931, #000000);
+            border: 3px solid #D4AF37;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            animation: popupSlideIn 0.5s ease;
+        }
+
+        @keyframes popupSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #D4AF37;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            transform: scale(1.2);
+            color: #FFD700;
+        }
+
+        .popup-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .popup-message {
+            color: #cccccc;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .popup-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .popup-btn-primary {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #000000;
+        }
+
+        .popup-btn-secondary {
+            background: transparent;
+            color: #D4AF37;
+            border: 2px solid #D4AF37;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .motivations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .vote-buttons {
+                justify-content: center;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .motivation-card {
+                padding: 2rem;
+            }
+
+            .vote-btn, .save-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .social-link {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AMBITEX</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about us.html">About Us</a></li>
+                <li><a href="motivation.html" class="active">Motivation</a></li>
+                <li><a href="daily motivation.html">Daily Motivation</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="contact us.html">Get in Touch</a></li>
+                <li><a href="me.html">Creator</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="donate.html">DONATE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div class="category-icon">🌱</div>
+                <h1 class="page-title">Personal Growth</h1>
+                <p class="page-subtitle">25 powerful motivations to fuel your personal development journey and help you become the best version of yourself</p>
+            </section>
+
+            <!-- Motivations Grid -->
+            <section class="motivations-grid">
+                <!-- Motivation 1 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The only person you are destined to become is the person you decide to be."</p>
+                    <p class="motivation-author">- Ralph Waldo Emerson</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth1">
+                                👍 <span class="vote-count" id="like-growth1">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth1">
+                                👎 <span class="vote-count" id="dislike-growth1">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth1">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth1"></div>
+                </div>
+
+                <!-- Motivation 2 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Growth is the great separator between those who succeed and those who do not."</p>
+                    <p class="motivation-author">- John C. Maxwell</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth2">
+                                👍 <span class="vote-count" id="like-growth2">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth2">
+                                👎 <span class="vote-count" id="dislike-growth2">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth2">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth2"></div>
+                </div>
+
+                <!-- Motivation 3 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The biggest adventure you can take is to live the life of your dreams."</p>
+                    <p class="motivation-author">- Oprah Winfrey</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth3">
+                                👍 <span class="vote-count" id="like-growth3">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth3">
+                                👎 <span class="vote-count" id="dislike-growth3">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth3">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth3"></div>
+                </div>
+
+                <!-- Motivation 4 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Personal development is the belief that you are worth the effort, time, and energy needed to develop yourself."</p>
+                    <p class="motivation-author">- Denis Waitley</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth4">
+                                👍 <span class="vote-count" id="like-growth4">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth4">
+                                👎 <span class="vote-count" id="dislike-growth4">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth4">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth4"></div>
+                </div>
+
+                <!-- Motivation 5 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The only limit to your impact is your imagination and commitment."</p>
+                    <p class="motivation-author">- Tony Robbins</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth5">
+                                👍 <span class="vote-count" id="like-growth5">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth5">
+                                👎 <span class="vote-count" id="dislike-growth5">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth5">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth5"></div>
+                </div>
+
+                <!-- Motivation 6 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"We cannot become what we want by remaining what we are."</p>
+                    <p class="motivation-author">- Max Depree</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth6">
+                                👍 <span class="vote-count" id="like-growth6">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth6">
+                                👎 <span class="vote-count" id="dislike-growth6">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth6">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth6"></div>
+                </div>
+
+                <!-- Motivation 7 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The flower that blooms in adversity is the rarest and most beautiful of all."</p>
+                    <p class="motivation-author">- Walt Disney</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth7">
+                                👍 <span class="vote-count" id="like-growth7">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth7">
+                                👎 <span class="vote-count" id="dislike-growth7">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth7">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth7"></div>
+                </div>
+
+                <!-- Motivation 8 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The journey of a thousand miles begins with one step."</p>
+                    <p class="motivation-author">- Lao Tzu</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth8">
+                                👍 <span class="vote-count" id="like-growth8">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth8">
+                                👎 <span class="vote-count" id="dislike-growth8">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth8">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth8"></div>
+                </div>
+
+                <!-- Motivation 9 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"Be not afraid of growing slowly; be afraid only of standing still."</p>
+                    <p class="motivation-author">- Chinese Proverb</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth9">
+                                👍 <span class="vote-count" id="like-growth9">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth9">
+                                👎 <span class="vote-count" id="dislike-growth9">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth9">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth9"></div>
+                </div>
+
+                <!-- Motivation 10 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The only time you should ever look back is to see how far you've come."</p>
+                    <p class="motivation-author">- Unknown</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth10">
+                                👍 <span class="vote-count" id="like-growth10">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth10">
+                                👎 <span class="vote-count" id="dislike-growth10">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth10">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth10"></div>
+                </div>
+
+                <!-- Motivation 11 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The greatest discovery of my generation is that a human being can alter his life by altering his attitudes."</p>
+                    <p class="motivation-author">- William James</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth11">
+                                👍 <span class="vote-count" id="like-growth11">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth11">
+                                👎 <span class="vote-count" id="dislike-growth11">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth11">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth11"></div>
+                </div>
+
+                <!-- Motivation 12 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The purpose of life is to live it, to taste experience to the utmost, to reach out eagerly and without fear for newer and richer experience."</p>
+                    <p class="motivation-author">- Eleanor Roosevelt</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth12">
+                                👍 <span class="vote-count" id="like-growth12">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth12">
+                                👎 <span class="vote-count" id="dislike-growth12">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth12">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth12"></div>
+                </div>
+
+                <!-- Motivation 13 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The only way to do great work is to love what you do."</p>
+                    <p class="motivation-author">- Steve Jobs</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth13">
+                                👍 <span class="vote-count" id="like-growth13">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth13">
+                                👎 <span class="vote-count" id="dislike-growth13">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth13">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth13"></div>
+                </div>
+
+                <!-- Motivation 14 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The mind, once stretched by a new idea, never returns to its original dimensions."</p>
+                    <p class="motivation-author">- Ralph Waldo Emerson</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth14">
+                                👍 <span class="vote-count" id="like-growth14">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth14">
+                                👎 <span class="vote-count" id="dislike-growth14">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth14">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth14"></div>
+                </div>
+
+                <!-- Motivation 15 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The secret of getting ahead is getting started."</p>
+                    <p class="motivation-author">- Mark Twain</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth15">
+                                👍 <span class="vote-count" id="like-growth15">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth15">
+                                👎 <span class="vote-count" id="dislike-growth15">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth15">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth15"></div>
+                </div>
+
+                <!-- Motivation 16 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"You are the only person on earth who can use your ability."</p>
+                    <p class="motivation-author">- Zig Ziglar</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth16">
+                                👍 <span class="vote-count" id="like-growth16">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth16">
+                                👎 <span class="vote-count" id="dislike-growth16">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth16">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth16"></div>
+                </div>
+
+                <!-- Motivation 17 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The capacity to learn is a gift; the ability to learn is a skill; the willingness to learn is a choice."</p>
+                    <p class="motivation-author">- Brian Herbert</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth17">
+                                👍 <span class="vote-count" id="like-growth17">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth17">
+                                👎 <span class="vote-count" id="dislike-growth17">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth17">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth17"></div>
+                </div>
+
+                <!-- Motivation 18 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The greatest investment you can make is in yourself."</p>
+                    <p class="motivation-author">- Warren Buffett</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth18">
+                                👍 <span class="vote-count" id="like-growth18">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth18">
+                                👎 <span class="vote-count" id="dislike-growth18">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth18">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth18"></div>
+                </div>
+
+                <!-- Motivation 19 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The more that you read, the more things you will know. The more that you learn, the more places you'll go."</p>
+                    <p class="motivation-author">- Dr. Seuss</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth19">
+                                👍 <span class="vote-count" id="like-growth19">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth19">
+                                👎 <span class="vote-count" id="dislike-growth19">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth19">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth19"></div>
+                </div>
+
+                <!-- Motivation 20 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The only thing standing between you and your goal is the story you keep telling yourself as to why you can't achieve it."</p>
+                    <p class="motivation-author">- Jordan Belfort</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth20">
+                                👍 <span class="vote-count" id="like-growth20">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth20">
+                                👎 <span class="vote-count" id="dislike-growth20">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth20">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth20"></div>
+                </div>
+
+                <!-- Motivation 21 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The expert in anything was once a beginner."</p>
+                    <p class="motivation-author">- Helen Hayes</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth21">
+                                👍 <span class="vote-count" id="like-growth21">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth21">
+                                👎 <span class="vote-count" id="dislike-growth21">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth21">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth21"></div>
+                </div>
+
+                <!-- Motivation 22 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The best time to plant a tree was 20 years ago. The second best time is now."</p>
+                    <p class="motivation-author">- Chinese Proverb</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth22">
+                                👍 <span class="vote-count" id="like-growth22">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth22">
+                                👎 <span class="vote-count" id="dislike-growth22">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth22">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth22"></div>
+                </div>
+
+                <!-- Motivation 23 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The only impossible journey is the one you never begin."</p>
+                    <p class="motivation-author">- Tony Robbins</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth23">
+                                👍 <span class="vote-count" id="like-growth23">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth23">
+                                👎 <span class="vote-count" id="dislike-growth23">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth23">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth23"></div>
+                </div>
+
+                <!-- Motivation 24 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The greatest glory in living lies not in never falling, but in rising every time we fall."</p>
+                    <p class="motivation-author">- Nelson Mandela</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth24">
+                                👍 <span class="vote-count" id="like-growth24">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth24">
+                                👎 <span class="vote-count" id="dislike-growth24">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth24">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth24"></div>
+                </div>
+
+                <!-- Motivation 25 -->
+                <div class="motivation-card">
+                    <p class="motivation-text">"The future belongs to those who believe in the beauty of their dreams."</p>
+                    <p class="motivation-author">- Eleanor Roosevelt</p>
+                    <div class="action-buttons">
+                        <div class="vote-buttons">
+                            <button class="vote-btn like-btn" data-motivation="growth25">
+                                👍 <span class="vote-count" id="like-growth25">0</span>
+                            </button>
+                            <button class="vote-btn dislike-btn" data-motivation="growth25">
+                                👎 <span class="vote-count" id="dislike-growth25">0</span>
+                            </button>
+                        </div>
+                        <button class="save-btn" data-motivation="growth25">💾 Save</button>
+                    </div>
+                    <div class="message-box" id="message-growth25"></div>
+                </div>
+
+            </section>
+
+            <!-- Back Button -->
+            <section class="back-section">
+                <a href="motivation.html" class="back-btn">
+                    ← Back to Categories
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">AMBITEX</div>
+                <p class="footer-tagline">Your journey to greatness starts here</p>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Navigation</h3>
+                        <a href="index.html">Home</a>
+                        <a href="about us.html">About Us</a>
+                        <a href="motivation.html">Motivation</a>
+                        <a href="daily motivation.html">Daily Motivation</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Explore</h3>
+                        <a href="shop.html">Shop</a>
+                        <a href="me.html">Creator</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="contact us.html">Get in Touch</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Support</h3>
+                        <a href="contact us.html">Contact Us</a>
+                        <a href="about us.html">About Ambitex</a>
+                        <a href="blog.html">Latest Updates</a>
+                        <a href="shop.html">Product Support</a>
+                         <a href="donate.html">DONATE</a>
+                    </div>
+                </div>
+
+   <div class="social-links">
+   <a href="https://pin.it/50MYEHsW6" class="social-link" target="_blank">
+        <i class="fab fa-pinterest"></i>
+        Pinterest
+    </a>
+    <a href="https://youtube.com/@ambitex_motivation?si=XWl7-xCjdsOm56W7" class="social-link" target="_blank">
+        <i class="fab fa-youtube"></i>
+        YouTube
+    </a>
+    
+    <a href="https://www.tumblr.com/communities/ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tumblr"></i>
+        Tumblr
+    </a>
+    <a href="https://instagram.com/ambitex_i" class="social-link" target="_blank">
+        <i class="fab fa-instagram"></i>
+        Instagram
+    </a>
+    <a href="https://x.com/Ambitex_x" class="social-link" target="_blank">
+        <i class="fab fa-x"></i>
+        X
+    </a>
+    <a href="https://discord.gg/ebrdUGMqD" class="social-link" target="_blank">
+        <i class="fab fa-discord"></i>
+        Discord
+    </a>
+    <a href="https://tiktok.com/@ambitexmotivation" class="social-link" target="_blank">
+        <i class="fab fa-tiktok"></i>
+        Tiktok
+    </a>
+</div>
+
+   <p class="footer-copyright">&copy; 2025 Ambitex. All rights reserved. <br>Made with  🌟 by KAL-EL | <br>Your journey to greatness continues here</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pop-up Reminder -->
+    <div class="popup-overlay" id="dailyMotivationPopup">
+        <div class="popup-content">
+            <button class="popup-close" id="closePopup">❌</button>
+            <div class="popup-icon">💫</div>
+            <h2 class="popup-title">Don't Miss Your Daily Motivation!</h2>
+            <p class="popup-message">
+                Start your day with inspiration! Visit our Daily Motivation page for 
+                fresh quotes, powerful insights, and the energy boost you need to 
+                conquer your goals today.
+            </p>
+            <div class="popup-buttons">
+                <a href="daily motivation.html" class="popup-btn popup-btn-primary">Get Today's Motivation</a>
+                <button class="popup-btn popup-btn-secondary" id="remindLater">Remind Me Later</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Personal Growth category motivations data
+        const growthMotivations = {
+            'growth1': { likes: 0, dislikes: 0, userVote: null },
+            'growth2': { likes: 0, dislikes: 0, userVote: null },
+            'growth3': { likes: 0, dislikes: 0, userVote: null },
+            'growth4': { likes: 0, dislikes: 0, userVote: null },
+            'growth5': { likes: 0, dislikes: 0, userVote: null },
+            'growth6': { likes: 0, dislikes: 0, userVote: null },
+            'growth7': { likes: 0, dislikes: 0, userVote: null },
+            'growth8': { likes: 0, dislikes: 0, userVote: null },
+            'growth9': { likes: 0, dislikes: 0, userVote: null },
+            'growth10': { likes: 0, dislikes: 0, userVote: null },
+            'growth11': { likes: 0, dislikes: 0, userVote: null },
+            'growth12': { likes: 0, dislikes: 0, userVote: null },
+            'growth13': { likes: 0, dislikes: 0, userVote: null },
+            'growth14': { likes: 0, dislikes: 0, userVote: null },
+            'growth15': { likes: 0, dislikes: 0, userVote: null },
+            'growth16': { likes: 0, dislikes: 0, userVote: null },
+            'growth17': { likes: 0, dislikes: 0, userVote: null },
+            'growth18': { likes: 0, dislikes: 0, userVote: null },
+            'growth19': { likes: 0, dislikes: 0, userVote: null },
+            'growth20': { likes: 0, dislikes: 0, userVote: null },
+            'growth21': { likes: 0, dislikes: 0, userVote: null },
+            'growth22': { likes: 0, dislikes: 0, userVote: null },
+            'growth23': { likes: 0, dislikes: 0, userVote: null },
+            'growth24': { likes: 0, dislikes: 0, userVote: null },
+            'growth25': { likes: 0, dislikes: 0, userVote: null }
+        };
+
+        // Load saved data from localStorage
+        function loadMotivationData() {
+            const savedData = localStorage.getItem('ambitexGrowthMotivations');
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                Object.assign(growthMotivations, parsedData);
+            }
+            updateAllCounts();
+        }
+
+        // Save data to localStorage
+        function saveMotivationData() {
+            localStorage.setItem('ambitexGrowthMotivations', JSON.stringify(growthMotivations));
+        }
+
+        // Update all vote counts on page
+        function updateAllCounts() {
+            for (const [motivationId, data] of Object.entries(growthMotivations)) {
+                const likeElement = document.getElementById(`like-${motivationId}`);
+                const dislikeElement = document.getElementById(`dislike-${motivationId}`);
+                
+                if (likeElement) likeElement.textContent = data.likes;
+                if (dislikeElement) dislikeElement.textContent = data.dislikes;
+                
+                // Update button states
+                const likeBtn = document.querySelector(`.like-btn[data-motivation="${motivationId}"]`);
+                const dislikeBtn = document.querySelector(`.dislike-btn[data-motivation="${motivationId}"]`);
+                
+                if (likeBtn) likeBtn.classList.toggle('active', data.userVote === 'like');
+                if (dislikeBtn) dislikeBtn.classList.toggle('active', data.userVote === 'dislike');
+            }
+        }
+
+        // Handle like button click
+        function handleLike(motivationId) {
+            const motivation = growthMotivations[motivationId];
+            
+            if (motivation.userVote === 'like') {
+                // Remove like
+                motivation.likes--;
+                motivation.userVote = null;
+            } else {
+                // Add like, remove dislike if exists
+                if (motivation.userVote === 'dislike') {
+                    motivation.dislikes--;
+                }
+                motivation.likes++;
+                motivation.userVote = 'like';
+            }
+            
+            saveMotivationData();
+            updateAllCounts();
+        }
+
+        // Handle dislike button click
+        function handleDislike(motivationId) {
+            const motivation = growthMotivations[motivationId];
+            
+            if (motivation.userVote === 'dislike') {
+                // Remove dislike
+                motivation.dislikes--;
+                motivation.userVote = null;
+            } else {
+                // Add dislike, remove like if exists
+                if (motivation.userVote === 'like') {
+                    motivation.likes--;
+                }
+                motivation.dislikes++;
+                motivation.userVote = 'dislike';
+            }
+            
+            saveMotivationData();
+            updateAllCounts();
+        }
+
+        // Handle save button click
+        function handleSave(motivationId) {
+            const messageBox = document.getElementById(`message-${motivationId}`);
+            messageBox.textContent = "Feature coming soon, can't save motivation at the moment";
+            messageBox.style.display = 'block';
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Like buttons
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.like-btn').dataset.motivation;
+                    handleLike(motivationId);
+                });
+            });
+
+            // Dislike buttons
+            document.querySelectorAll('.dislike-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.dislike-btn').dataset.motivation;
+                    handleDislike(motivationId);
+                });
+            });
+
+            // Save buttons
+            document.querySelectorAll('.save-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const motivationId = e.target.closest('.save-btn').dataset.motivation;
+                    handleSave(motivationId);
+                });
+            });
+        }
+
+        // Pop-up functionality
+        const popup = document.getElementById('dailyMotivationPopup');
+        const closePopup = document.getElementById('closePopup');
+        const remindLater = document.getElementById('remindLater');
+
+        function showPopup() {
+            const lastPopupClose = localStorage.getItem('lastPopupClose');
+            const today = new Date().toDateString();
+            
+            if (lastPopupClose !== today) {
+                popup.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function hidePopup() {
+            popup.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            localStorage.setItem('lastPopupClose', new Date().toDateString());
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMotivationData();
+            initializeEventListeners();
+            
+            // Popup event listeners
+            closePopup.addEventListener('click', hidePopup);
+            remindLater.addEventListener('click', hidePopup);
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) hidePopup();
+            });
+
+            // Show popup after delay
+            setTimeout(showPopup, 3000);
+        });
+    </script>
+</body>
+</html>
